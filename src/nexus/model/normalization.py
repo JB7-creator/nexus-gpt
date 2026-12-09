@@ -5,21 +5,18 @@ class ResidualAdd(nn.Module):
     def __init__(self):
         super().__init__()
 
-        def forward(self,original_input,transformed_input):
-
-            #Preserve the original information.
-            return original_input+transformed_input
-
-        class LayerNormalization(nn.Module):
-
-            def __init__(self,embedding_dim):
-                super().__init__()
+    def forward(self, original_input, transformed_input):
+        #Preserve the original information.
+        return original_input + transformed_input
 
 
-                self.normalization=nn.LayerNorm(embedding_dim)
+class LayerNormalization(nn.Module):
+    def __init__(self, embedding_dim):
+        super().__init__()
+        self.normalization = nn.LayerNorm(embedding_dim)
 
-                def forward(self,x):
-                    return self.normalization(x)
+    def forward(self, x):
+        return self.normalization(x)
                 
 
         

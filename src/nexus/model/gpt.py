@@ -12,7 +12,7 @@ class NexusGpt(nn.Module):
 
         # Stack multiple transformer blocks
         self.transformer_blocks = nn.ModuleList([
-            TransformerBlock(embedding_dim, num_heads) for _ in range(num_layers)
+            TransformerBlock(embedding_dim, num_heads, dropout=dropout) for _ in range(num_layers)
         ])
 
         # Normalize the final representations

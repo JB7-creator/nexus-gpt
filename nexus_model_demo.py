@@ -1,3 +1,4 @@
+from pathlib import Path
 import torch
 
 from src.nexus.data.text_processor import(
@@ -10,7 +11,7 @@ from src.nexus.data.bpe_tokenizer import BPETokenizer
 from src.nexus.model.gpt import NexusGpt
 
 #1. Load and prepare the training text
-raw_text=load_text("data/raw/sample_text.txt")
+raw_text=load_text(Path(__file__).resolve().parent / "data" / "raw" / "sample.txt")
 cleaned_text=clean_text(raw_text)
 
 train_text,validation_text=split_text(cleaned_text)

@@ -10,7 +10,7 @@ context_length=32
 num_heads=4
 
 #Create sample token IDs
-input_ids=torch.randit(0,vocab_size,(2,context_length))
+input_ids=torch.randint(0,vocab_size,(2,context_length))
 
 #Convert token IDs into embeddings
 embedding_layer=TokenAndPositionEmbedding(vocab_size=vocab_size,embedding_dim=embedding_dim,max_seq_length=context_length)

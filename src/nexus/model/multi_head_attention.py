@@ -21,42 +21,48 @@ class MultiHeadAttention(nn.Module):
         #Combine information from all attention heads
         self.output_projection=nn.Linear(embedding_dim,embedding_dim)
 
-        def forward(self,x):
-            batch_size=sequence_length,embedding_dim=x.shape
+    def forward(self, x):
+        batch_size, sequence_length, embedding_dim = x.shape
 
-            #Generate Query,key and value matrices
-            Q=self.query(x)
-            K=self.key(x)
-            V=self.value(x)
+        #Generate Query,key and value matrices
+        Q = self.query(x)
+        K = self.key(x)
+        V = self.value(x)
 
-            #Split each representation into multiple heads
-            Q=Q.view(batch_size,sequence_length,self.num_heads,self.head_dim).transpose(1,2)
-            K=K.view(batch_size,sequence_length,self.num_heads,self.head_dim).transpose(1,2)
-            V=V.view(batch_size,sequence_length,self.num_heads,self.head_dim).transpose(1,2)
+        #Split each representation into multiple heads
+        Q = Q.view(batch_size, sequence_length, self.num_heads, self.head_dim).transpose(1, 2)
+        K = K.view(batch_size, sequence_length, self.num_heads, self.head_dim).transpose(1, 2)
+        V = V.view(batch_size, sequence_length, self.num_heads, self.head_dim).transpose(1, 2)
 
-            #Calculate attention scores for every head
-            scores=torch.matmmul(Q,K.transpose(-2,-1))
+        #Calculate attention scores for every head
+        scores = torch.matmul(Q, K.transpose(-2, -1))
 
-            #Scale attention scores
-            scores=scores/math.sqrt(self.head_dim)
+        #Scale attention scores
+        scores = scores / math.sqrt(self.head_dim)
 
-            #Create causal mask to block future tokens.
-            future_mask=torch.triu(torch.ones(sequence_length,sequence_length,device=x.device,dtype=torch.bool)),
-            scores=scores.masked_fill(future_mask==1,float("-1nf"))
+        #Create causal mask to block future tokens.
+        future_mask = torch.triu(
+            torch.ones(sequence_length, sequence_length, device=x.device, dtype=torch.bool),
+            diagonal=1,
+        )
+        scores = scores.masked_fill(future_mask, float("-inf"))
 
-            #Convert scores into attention probabilities
-            attention_weights=torch.softmax(scores,dim=-1)
+        #Convert scores into attention probabilities
+        attention_weights = torch.softmax(scores, dim=-1)
 
-            #Combine value vectors
-            output=torch.matmul(attention_weights,V)
+        #Combine value vectors
+        output = torch.matmul(attention_weights, V)
 
-            #Join all attention heads together.
-            output=output.transpose(1,2).contiguous()
+        #Join all attention heads together.
+        output = output.transpose(1, 2).contiguous()
 
-            output=output.view(batch_size,sequence_length,self.embedding_dim)
+        output = output.view(batch_size, sequence_length, self.embedding_dim)
 
-            #Final learned projection.
-            output=self.output_projection(output)
-            return output,attention_weights
+        #Final learned projection.
+        output = self.output_projection(output)
+        return output, attention_weights
+
+
+MultiHeadSelfAttention = MultiHeadAttention
                                    
 
