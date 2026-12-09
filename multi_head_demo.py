@@ -1,0 +1,29 @@
+import torch
+
+from src.nexus.model.embeddings import TokenAndPositionEmbedding   
+from src.nexus.model.multi_head_attention import MultiHeadSelfAttention
+
+#Model configuration
+vocab_size=500
+embedding_dim=256
+context_length=32
+num_heads=4
+
+#Example token IDs
+input_ids=torch.randint(0,vocab_size,(2,context_length))
+
+#Convert token IDs into embeddings
+embedding_layer=TokenAndPositionEmbedding(vocab_size=vocab_size,embedding_dim=embedding_dim,max_seq_length=context_length)
+
+embeddings=embedding_layer(input_ids)
+
+#Process embeddings throught multi-head attention
+attention_layer=MultiHeadSelfAttention(embedding_dim=embedding_dim,num_heads=num_heads)
+
+
+output,attention_weights=attention_layer(embeddings)
+
+print("Input IDs:",input_ids.shape)
+print("Embeddings:",embeddings.shape)
+print("Attention output:",output.shape)
+print("Attention weights:",attention_weights.shape)

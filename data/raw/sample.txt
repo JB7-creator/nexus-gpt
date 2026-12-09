@@ -1,0 +1,13 @@
+Artificial intelligence allows computers to learn patterns from data.
+Machine learning is a branch of artificial intelligence.
+Neural networks are computational systems inspired by connected neurons.
+
+Deep learning uses neural networks with multiple layers.
+
+Language models learn patterns in text and predict the next token.
+
+Transformers use attention mechanism to process sequence of information.
+
+Python is widely used for machine learning and artificial intelligence.
+
+Data quality plays an important role in building reliable AI systems.
