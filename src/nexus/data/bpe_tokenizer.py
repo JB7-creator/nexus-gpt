@@ -1,3 +1,5 @@
+import json
+from pathlib import Path, path
 import re
 from collections import Counter
 
@@ -124,3 +126,44 @@ class BPETokenizer:
 
     def vocabulary_size(self):
         return len(self.vocab)
+
+    def save(self,file_path):
+        """Save tokenizer vocabulary and merge rules."""
+
+        path= Path(file_path)
+        path.parent.mkdir(parents=True,exist_ok=True)
+
+        tokenizer_data={
+            "vocab":self.vocab,
+            "merges":self.merges,
+            "unknown_token":self.unknown_token
+        }    
+        with open(path, "w", encoding="utf-8") as file:
+            json.dump(tokenizer_data, file, indent=4)
+
+            print(f"Tokenizer saved to {file_path}")
+
+        @classmethod
+        def load(cls,file_path):
+            """Restore a  previously saved tokenizer."""
+
+            path=path(file_path)
+
+            if not path.exists():
+                raise FileNotFoundError(f"Tokenizer file not found: {file_path}")
+            with open(path, "r", encoding="utf-8") as file:
+                tokenizer_data=json.load(file)
+
+                tokenizer=cls()
+                tokenizer.vocab=tokenizer_data["vocab"]
+                tokenizer.merges=[tuple(merge) for merge in tokenizer_data["merges"]]
+
+                tokenizer.unknown_token=tokenizer_data["unknown_token"]
+
+                tokenizer.inverse_vocab={int(index):token for token, index in tokenizer.vocab.items()}
+
+                return tokenizer
+
+
+
+
